@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JobTrack Pro | Application Manager</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">
+        <i class="fas fa-briefcase"></i>
+        <h1>JobTrack Pro</h1>
+      </div>
+      <div class="stats">
+        <div class="stat-card">
+          <h3 id="totalApplications">0</h3>
+          <p>Total</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="interviewCount">0</h3>
+          <p>Interviews</p>
+        </div>
+        <div class="stat-card">
+          <h3 id="offerCount">0</h3>
+          <p>Offers</p>
+        </div>
+      </div>
+    </header>
+
+    <div class="main-content">
+      <div class="form-container">
+        <h2><i class="fas fa-plus-circle"></i> Add New Application</h2>
+        <form id="jobForm">
+          <div class="form-group">
+            <label for="company">Company Name</label>
+            <input type="text" id="company" class="form-control" placeholder="Enter company name" required>
+          </div>
+          <div class="form-group">
+            <label for="position">Job Position</label>
+            <input type="text" id="position" class="form-control" placeholder="Enter job position" required>
+          </div>
+          <div class="form-group">
+            <label for="dateApplied">Date Applied</label>
+            <input type="date" id="dateApplied" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label for="status">Application Status</label>
+            <select id="status" class="form-control">
+              <option value="Applied">Applied</option>
+              <option value="Interview Scheduled">Interview Scheduled</option>
+              <option value="Offer Received">Offer Received</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+          </div>
+          <button type="submit" class="btn btn-block">
+            <i class="fas fa-plus"></i> Add Application
+          </button>
+        </form>
+      </div>
+
+      <div class="table-container">
+        <div class="table-header">
+          <h2><i class="fas fa-list-alt"></i> All Applications</h2>
+          <div class="filters">
+            <select id="statusFilter" class="filter-select">
+              <option value="all">All Status</option>
+              <option value="Applied">Applied</option>
+              <option value="Interview Scheduled">Interview</option>
+              <option value="Offer Received">Offer</option>
+              <option value="Rejected">Rejected</option>
+            </select>
+            <select id="sortBy" class="filter-select">
+              <option value="newest">Newest First</option>
+              <option value="oldest">Oldest First</option>
+              <option value="company">Company A-Z</option>
+            </select>
+          </div>
+        </div>
+        
+        <table id="jobTable">
+          <thead>
+            <tr>
+              <th>Company</th>
+              <th>Position</th>
+              <th>Date Applied</th>
+              <th>Status</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="jobTableBody">
+            <!-- Applications will be inserted here by JavaScript -->
+          </tbody>
+        </table>
+        
+        <div id="emptyState" class="empty-state">
+          <i class="fas fa-clipboard-list"></i>
+          <p>No job applications yet. Add your first application to get started!</p>
+        </div>
+      </div>
+    </div>
+
+    <footer>
+      <p>JobTrack Pro &copy; <span id="currentYear"></span> | Track your job applications efficiently</p>
+    </footer>
+  </div>
+
+  <div id="toast" class="toast"></div>
+
+  <script src="java.js"></script>
+</body>
+</html>
+
+
